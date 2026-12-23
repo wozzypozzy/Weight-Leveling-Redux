@@ -3,8 +3,8 @@ using Comfort.Common;
 using EFT;
 using EFT.InventoryLogic;
 using HarmonyLib;
-using SPT.Reflection.Patching;
-using SPT.Reflection.Utils;
+using SPTushonka.Reflection.Patching;
+using SPTushonka.Reflection.Utils;
 using UnityEngine;
 
 namespace WeightLevelingRedux.Patches
@@ -83,6 +83,34 @@ namespace WeightLevelingRedux.Patches
         private static void Postfix(ref float __result)
         {
             WeightPatch.ApplyMultiplier(ref __result);
+        }
+    }
+
+    internal class ExperiencePatch : ModulePatch
+    {
+        private static bool _hasTrackedExperience;
+        private static int _trackedExperience;
+
+        protected override MethodBase GetTargetMethod()
+        {
+            return AccessTools.PropertySetter(typeof(Profile), nameof(Profile.Experience));
+        }
+
+        [PatchPostfix]
+        private static void Postfix(int value)
+        {
+            int previousLevel = _hasTrackedExperience
+                ? ProfileInfo.GetLevel(_trackedExperience)
+                : -1;
+            int currentLevel = ProfileInfo.GetLevel(value);
+
+            _trackedExperience = value;
+            _hasTrackedExperience = true;
+
+            if (previousLevel >= 0 && previousLevel != currentLevel)
+            {
+                WeightRefresher.Apply();
+            }
         }
     }
 }

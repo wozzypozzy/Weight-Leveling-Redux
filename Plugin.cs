@@ -1,16 +1,17 @@
 using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
+using BepInEx.Unity.IL2CPP;
 using WeightLevelingRedux.Patches;
 
 namespace WeightLevelingRedux
 {
     [BepInPlugin(PluginGuid, PluginName, PluginVersion)]
-    public class Plugin : BaseUnityPlugin
+    public class Plugin : BasePlugin
     {
         public const string PluginGuid = "wozzy.spt.weightlevelingredux";
         public const string PluginName = "Weight Leveling Redux";
-        public const string PluginVersion = "1.0.1";
+        public const string PluginVersion = "2.0.0";
 
         public static ManualLogSource LogSource;
 
@@ -18,9 +19,9 @@ namespace WeightLevelingRedux
         public static ConfigEntry<int> LevelsPerStep;
         public static ConfigEntry<float> MaxReduction;
 
-        private void Awake()
+        public override void Load()
         {
-            LogSource = Logger;
+            LogSource = Log;
 
             ReductionPerStep = Config.Bind(
                 "Weight",
@@ -53,6 +54,7 @@ namespace WeightLevelingRedux
             LogSource.LogInfo("Loading Weight Patch");
             new WeightPatch().Enable();
             new LauncherWeightPatch().Enable();
+            new ExperiencePatch().Enable();
         }
     }
 }
