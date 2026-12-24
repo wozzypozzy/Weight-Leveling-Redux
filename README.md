@@ -29,7 +29,7 @@ Recommended settings:
 
 ### Installation
 
-Copy the `BepInEx` folder into your SPT install folder, so you end up with:
+Download the latest version from the releases page. Extract the contents of the zip into your SPT folder where your EscapeFromTarkov.exe is located. You should end up with:
 
 `<SPT folder>/BepInEx/plugins/WeightLevelingRedux/WeightLevelingRedux.dll`
 
